@@ -1,0 +1,10 @@
+{
+  "limits": {
+    "max_symbols_per_request": 5,
+    "max_years_range": 10
+  },
+  "api_key": {
+    "prefix": "qdh_",
+    "key_byte_length": 32
+  }
+}
