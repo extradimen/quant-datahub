@@ -215,7 +215,29 @@ Parquet 存储，路径示例 `data/dividends/AAPL.parquet`。
 | `/fundamentals?symbol=...` | GET | 获取财务数据（请求头需带 API Key） |
 | `/dividends?symbol=...` | GET | 获取分红数据（请求头需带 API Key） |
 | `/options?symbol=...` | GET | 获取期权链（请求头需带 API Key） |
-| `/asset?type=...&symbol=...` | GET | 按资产类型获取（请求头需带 API Key） |
+| `/asset?type=...&symbol=...` | GET | 按资产类型统一入口（见下方说明与示例） |
+
+### `/asset` 说明与示例
+
+`/asset` 是**按资产类型的统一入口**：根据是否带 `start`、`end` 返回**价格**或**财务**数据，`type` 仅作标识（不参与后端逻辑），便于客户端按「股票 / 指数 / 加密货币」等分类调用。
+
+| 用途 | 参数 | 返回 |
+|------|------|------|
+| 取**价格** | 必填 `type`、`symbol`、`start`、`end` | 与 `/price` 相同：`[{date, open, high, low, close, volume}, ...]` |
+| 取**财务** | 必填 `type`、`symbol`，不填 `start`/`end` | 与 `/fundamentals` 相同：`{last_update, info, income_statement, ...}` |
+
+**示例（请求头均需带 API Key）：**
+
+```bash
+# 加密货币价格（BTC-USD，2022 年）
+curl -H "X-API-Key: qdh_xxx" "http://<服务>:8000/asset?type=crypto&symbol=BTC-USD&start=2022-01-01&end=2022-12-31"
+
+# 指数价格（标普 500）
+curl -H "X-API-Key: qdh_xxx" "http://<服务>:8000/asset?type=index&symbol=^GSPC&start=2024-01-01&end=2024-06-30"
+
+# 股票财务（只填 type + symbol，不填日期）
+curl -H "X-API-Key: qdh_xxx" "http://<服务>:8000/asset?type=stock&symbol=AAPL"
+```
 
 详见启动后的 **Swagger 文档**：<http://127.0.0.1:8000/docs>。
 
